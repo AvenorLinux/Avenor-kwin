@@ -213,8 +213,10 @@ bool Shadow::init(KDecoration3::Decoration *decoration)
         return false;
     }
 
-    if (m_opacity != decoration->shadowOpacity()) {
-        m_opacity = decoration->shadowOpacity();
+    // Older supported KDecoration3 releases do not expose shadowOpacity().
+    // Decoration-provided shadow images already carry their intended alpha.
+    if (m_opacity != 1.0) {
+        m_opacity = 1.0;
         Q_EMIT opacityChanged();
     }
 
